@@ -128,3 +128,32 @@
     @apply font-sans;
   }
 }
+/* Rendered article Markdown (MarkdownView): a content surface, not general UI. */
+@layer components {
+  .markdown-body {
+    @apply text-[15px] leading-7 [overflow-wrap:anywhere];
+  }
+  .markdown-body > :first-child { @apply mt-0; }
+  .markdown-body h1 { @apply mt-8 mb-3 text-xl font-semibold tracking-tight; }
+  .markdown-body h2 { @apply mt-7 mb-2 text-lg font-semibold tracking-tight; }
+  .markdown-body h3 { @apply mt-5 mb-1.5 text-base font-semibold; }
+  .markdown-body h4,
+  .markdown-body h5,
+  .markdown-body h6 { @apply mt-4 mb-1 font-semibold; }
+  .markdown-body p { @apply mb-3.5; }
+  .markdown-body ul { @apply mb-3.5 list-disc pl-6; }
+  .markdown-body ol { @apply mb-3.5 list-decimal pl-6; }
+  .markdown-body li { @apply my-1; }
+  .markdown-body li > ul,
+  .markdown-body li > ol { @apply mb-0; }
+  .markdown-body a { @apply underline underline-offset-3; }
+  .markdown-body code { @apply rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[13px]; }
+  .markdown-body pre { @apply mb-3.5 overflow-x-auto rounded-lg bg-muted p-3.5 [overflow-wrap:normal]; }
+  .markdown-body pre code { @apply bg-transparent p-0; }
+  .markdown-body blockquote { @apply mb-3.5 border-l-3 border-border pl-3.5 text-muted-foreground; }
+  .markdown-body table { @apply mb-3.5 w-full border-collapse text-sm [overflow-wrap:normal]; }
+  .markdown-body th,
+  .markdown-body td { @apply border-b border-border px-1.5 py-2 text-left align-top; }
+  .markdown-body img { @apply h-auto max-w-full rounded-md; }
+  .markdown-body hr { @apply my-6 border-border; }
+}
