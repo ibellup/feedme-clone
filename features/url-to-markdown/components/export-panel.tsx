@@ -43,7 +43,16 @@ function download(fileName: string, text: string) {
   URL.revokeObjectURL(href);
 }
 
-export function ExportPanel({ doc, className }: { doc: ConvertedDocument; className?: string }) {
+export function ExportPanel({
+  doc,
+  action,
+  className,
+}: {
+  doc: ConvertedDocument;
+  /** An extra control in the export section, such as saving the document. */
+  action?: React.ReactNode;
+  className?: string;
+}) {
   const [prompt, setPrompt] = useState(NONE);
   // Custom prompts live only in component state: never persisted.
   const [customPrompt, setCustomPrompt] = useState("");
@@ -104,6 +113,7 @@ export function ExportPanel({ doc, className }: { doc: ConvertedDocument; classN
             .md 다운로드
           </Button>
         </div>
+        {action}
 
         <Separator />
 

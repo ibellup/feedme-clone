@@ -23,9 +23,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 
 import type { ConvertedDocument } from "../converted-document";
-import { DocumentHeader } from "./document-header";
-import { ExportPanel } from "./export-panel";
-import { MarkdownView } from "./markdown-view";
+import { ConvertedDocumentView } from "./converted-document-view";
 import { ResultLayout } from "./result-layout";
 
 type State =
@@ -81,7 +79,12 @@ function ResultSkeleton() {
   );
 }
 
-export function UrlToMarkdown() {
+export function UrlToMarkdown({
+  renderExportAction,
+}: {
+  /** Extra control for the export section of a finished result, e.g. a save button. */
+  renderExportAction?: (doc: ConvertedDocument) => React.ReactNode;
+}) {
   const [url, setUrl] = useState("");
   const [state, setState] = useState<State>({ status: "idle" });
   // The input's error mark clears on edit; the alert stays until the next attempt.
@@ -176,16 +179,10 @@ export function UrlToMarkdown() {
       {loading && <ResultSkeleton />}
 
       {state.status === "done" && (
-        <ResultLayout
-          header={<DocumentHeader doc={state.doc} />}
-          aside={<ExportPanel key={state.doc.url} doc={state.doc} />}
-          body={
-            <Card>
-              <CardContent>
-                <MarkdownView markdown={state.doc.markdown} />
-              </CardContent>
-            </Card>
-          }
+        <ConvertedDocumentView
+          key={state.doc.url}
+          doc={state.doc}
+          exportAction={renderExportAction?.(state.doc)}
         />
       )}
     </>
