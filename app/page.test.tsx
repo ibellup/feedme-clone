@@ -1,10 +1,12 @@
 import { render, screen } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
+
+vi.mock("@/features/auth/server", () => ({ getCurrentUser: async () => null }));
 
 import Home from "@/app/page";
 
-test("홈 화면은 URL 입력란과 변환 버튼, 빈 상태를 보여준다", () => {
-  render(<Home />);
+test("홈 화면은 URL 입력란과 변환 버튼, 빈 상태를 보여준다", async () => {
+  render(await Home());
 
   expect(
     screen.getByRole("heading", { level: 1, name: "웹 페이지를 Markdown으로" })

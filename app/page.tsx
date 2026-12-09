@@ -1,6 +1,10 @@
-import { UrlToMarkdown } from "@/features/url-to-markdown";
+import { getCurrentUser } from "@/features/auth/server";
 
-export default function Home() {
+import { HomeConverter } from "./_components/home-converter";
+
+export default async function Home() {
+  const user = await getCurrentUser();
+
   return (
     <main>
       <div className="mt-2 mb-4">
@@ -11,7 +15,7 @@ export default function Home() {
           URL을 붙여넣으면 본문만 깔끔하게 추출해 ChatGPT·Claude로 바로 넘겨요.
         </p>
       </div>
-      <UrlToMarkdown />
+      <HomeConverter signedIn={user !== null} />
     </main>
   );
 }
